@@ -1,0 +1,1291 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXESTATE — Ultra-Luxury Real-Estate Editorial Showcase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Fraunces"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#f4f2ec',
+            obsidian: '#0f100f',
+            champagne: '#c8a96e',
+            champagneLight: '#e6d3ad',
+            emeraldLux: '#134e3a',
+          },
+          boxShadow: {
+            showcase: '0 40px 120px -28px rgba(15, 16, 15, 0.24), 0 0 0 1px rgba(200, 169, 110, 0.22)',
+            luxuryCard: '0 22px 54px -18px rgba(15, 16, 15, 0.12)',
+            goldGlow: '0 0 0 1px rgba(200, 169, 110, 0.35), 0 16px 40px -12px rgba(200, 169, 110, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Museum-grade subtle grain texture */
+    .grain-overlay {
+      background-image: radial-gradient(rgba(15, 16, 15, 0.05) 0.75px, transparent 0.75px);
+      background-size: 4px 4px;
+    }
+
+    /* Ambient champagne-gold & emerald editorial glow */
+    .luxury-ambient-glow {
+      background:
+        radial-gradient(circle at 18% 25%, rgba(200, 169, 110, 0.28), transparent 46%),
+        radial-gradient(circle at 82% 62%, rgba(74, 222, 128, 0.24), transparent 50%),
+        radial-gradient(circle at 50% 92%, rgba(200, 169, 110, 0.22), transparent 56%);
+      filter: blur(58px);
+    }
+
+    /* Oversized editorial display metrics */
+    .hero-future-text {
+      letter-spacing: -0.045em;
+      line-height: 0.84;
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Analytics bar animation */
+    .chart-bar {
+      transform-origin: bottom;
+      transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* Oversized footer watermark */
+    .watermark-text {
+      letter-spacing: 0.12em;
+      user-select: none;
+    }
+  </style>
+</head>
+<body id="top" class="bg-ivory text-obsidian font-sans antialiased selection:bg-champagne selection:text-obsidian overflow-x-hidden">
+  <!-- Subtle Grain Overlay -->
+  <div class="pointer-events-none fixed inset-0 grain-overlay z-0 opacity-80" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-obsidian text-ivory text-xs sm:text-sm font-medium px-6 py-3.5 rounded-full shadow-2xl border border-champagne/40 flex items-center gap-3"
+  >
+    <span class="w-2 h-2 rounded-full bg-champagne"></span>
+    <span id="toast-message">Updated</span>
+  </div>
+
+  <!-- Outer Editorial Presentation Frame -->
+  <div class="relative z-10 min-h-screen flex flex-col justify-between px-3 sm:px-6 lg:px-10 py-8 sm:py-12">
+    <!-- Oversized Museum Header -->
+    <header class="max-w-6xl w-full mx-auto text-center mb-8 sm:mb-12">
+      <div class="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.28em] text-neutral-600 mb-3">
+        <span class="w-6 h-px bg-champagne"></span>
+        <span>Private Architectural Portfolio</span>
+        <span class="w-6 h-px bg-champagne"></span>
+      </div>
+      <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-normal tracking-[-0.03em] text-obsidian leading-[0.94]">
+        Real-Estate
+      </h1>
+    </header>
+
+    <!-- Main Centered Luxury Frame -->
+    <main class="relative max-w-[1200px] w-full mx-auto my-auto">
+      <!-- Ambient Glow -->
+      <div
+        class="luxury-ambient-glow absolute -inset-x-5 sm:-inset-x-12 -inset-y-7 sm:-inset-y-12 rounded-[4rem] pointer-events-none -z-10"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Luxury Showcase Container -->
+      <div
+        id="preview-frame"
+        class="w-full mx-auto rounded-[32px] sm:rounded-[42px] bg-[#fbfaf7] text-obsidian shadow-showcase border border-champagne/30 overflow-hidden"
+      >
+        <!-- Sticky Glassmorphic Editorial Nav -->
+        <nav
+          id="site-nav"
+          class="sticky top-0 z-30 backdrop-blur-2xl bg-[#fbfaf7]/85 border-b border-black/10 px-4 sm:px-9 py-4 flex items-center justify-between gap-3"
+        >
+          <a href="#top" class="flex items-center gap-2.5 font-extrabold tracking-[0.18em] text-xs sm:text-sm uppercase text-obsidian">
+            <span class="w-7 h-7 rounded-full bg-obsidian text-champagne flex items-center justify-center text-xs font-serif border border-champagne/40">L</span>
+            LUXESTATE
+          </a>
+
+          <!-- Center Pill Navigation -->
+          <div class="hidden md:flex items-center gap-1 bg-obsidian text-ivory p-1 rounded-full text-xs font-medium border border-champagne/25 shadow-sm">
+            <a href="#hero-section" class="nav-link px-4 py-1.5 rounded-full bg-champagne text-obsidian font-semibold transition">Home</a>
+            <a href="#about-section" class="nav-link px-4 py-1.5 rounded-full text-neutral-300 hover:text-white transition">About Us</a>
+            <a href="#properties-section" class="nav-link px-4 py-1.5 rounded-full text-neutral-300 hover:text-white transition">Properties</a>
+            <a href="#contact-footer" class="nav-link px-4 py-1.5 rounded-full text-neutral-300 hover:text-white transition">Contact Us</a>
+          </div>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              data-auth="login"
+              class="auth-trigger px-4 py-1.5 rounded-full text-xs font-medium border border-black/20 hover:border-champagne transition"
+            >
+              Log In
+            </button>
+            <button
+              type="button"
+              data-auth="signup"
+              class="auth-trigger px-4 py-1.5 rounded-full text-xs font-semibold bg-obsidian text-ivory hover:bg-emeraldLux border border-champagne/30 transition"
+            >
+              Sign Up
+            </button>
+          </div>
+        </nav>
+
+        <!-- HERO SECTION WITH 4-SLIDE ZERO-OVERLAP INSTANT SWIPE CAROUSEL -->
+        <section id="hero-section" class="relative px-4 sm:px-8 pt-7 sm:pt-10 pb-8 space-y-5">
+          <!-- Dedicated Header Block ABOVE the image frame -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 px-1 sm:px-2">
+            <div>
+              <p class="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-neutral-600 mb-2">
+                Build Your
+              </p>
+              <h2 class="hero-future-text font-display font-medium text-[clamp(4.8rem,15vw,10.5rem)] text-obsidian">
+                Future
+              </h2>
+            </div>
+
+            <div class="max-w-sm lg:text-right bg-ivory border border-champagne/40 rounded-3xl p-5 shadow-sm">
+              <p class="text-xs sm:text-sm leading-relaxed text-neutral-800 font-medium">
+                Find your dream home with our wide range of properties and personalized services for a seamless real estate journey.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pure, Unobstructed Full-Bleed Swipeable Photo Frame -->
+          <div
+            id="hero-carousel"
+            class="relative rounded-[26px] sm:rounded-[32px] overflow-hidden bg-obsidian aspect-[16/10] sm:aspect-[21/10] min-h-[280px] shadow-inner select-none touch-pan-y border border-champagne/30"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured luxury residences"
+          >
+            <!-- 4 Single-Slide Layers (only active slide visible, zero overlays) -->
+            <div id="hero-slides" class="absolute inset-0 w-full h-full">
+              <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-200 opacity-100" data-slide="0">
+                <img
+                  src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1900&q=88"
+                  alt="Architectural estate surrounded by lush greenery"
+                  onerror="this.src='https://placehold.co/1600x900/111211/e6d3ad?text=LUXESTATE+Residence+01'"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-200 opacity-0 pointer-events-none" data-slide="1">
+                <img
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1900&q=88"
+                  alt="Warm limestone modern residence exterior"
+                  onerror="this.src='https://placehold.co/1600x900/111211/e6d3ad?text=LUXESTATE+Residence+02'"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-200 opacity-0 pointer-events-none" data-slide="2">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1900&q=88"
+                  alt="Sunlit luxury living space and terrace"
+                  onerror="this.src='https://placehold.co/1600x900/111211/e6d3ad?text=LUXESTATE+Residence+03'"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-200 opacity-0 pointer-events-none" data-slide="3">
+                <img
+                  src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1900&q=88"
+                  alt="Cantilevered villa with infinity pool"
+                  onerror="this.src='https://placehold.co/1600x900/111211/e6d3ad?text=LUXESTATE+Residence+04'"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Dedicated Controls Strip BELOW the image frame -->
+          <div class="flex flex-wrap items-center justify-between gap-3 px-1 sm:px-2">
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                id="hero-prev"
+                aria-label="Previous hero property image"
+                class="w-10 h-10 rounded-full bg-obsidian hover:bg-champagne text-champagne hover:text-obsidian border border-champagne/40 shadow-sm flex items-center justify-center text-sm font-bold transition"
+              >
+                &#8592;
+              </button>
+              <button
+                type="button"
+                id="hero-next"
+                aria-label="Next hero property image"
+                class="w-10 h-10 rounded-full bg-obsidian hover:bg-champagne text-champagne hover:text-obsidian border border-champagne/40 shadow-sm flex items-center justify-center text-sm font-bold transition"
+              >
+                &#8594;
+              </button>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-neutral-600 ml-1">
+                Swipe or Tap
+              </span>
+            </div>
+
+            <div id="hero-dots" class="flex items-center gap-1.5 bg-ivory px-3.5 py-2 rounded-full border border-champagne/35" aria-label="Slide indicators">
+              <button type="button" data-hero-dot="0" aria-label="Slide 1" class="hero-dot w-6 h-2 rounded-full bg-obsidian transition-all"></button>
+              <button type="button" data-hero-dot="1" aria-label="Slide 2" class="hero-dot w-2 h-2 rounded-full bg-obsidian/25 hover:bg-obsidian/60 transition-all"></button>
+              <button type="button" data-hero-dot="2" aria-label="Slide 3" class="hero-dot w-2 h-2 rounded-full bg-obsidian/25 hover:bg-obsidian/60 transition-all"></button>
+              <button type="button" data-hero-dot="3" aria-label="Slide 4" class="hero-dot w-2 h-2 rounded-full bg-obsidian/25 hover:bg-obsidian/60 transition-all"></button>
+            </div>
+          </div>
+
+          <!-- Dedicated Stats Strip & Pill Callout BELOW the controls -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+            <div class="flex flex-wrap items-center gap-4 sm:gap-6 bg-obsidian text-ivory px-6 py-4 rounded-2xl border border-champagne/35 shadow-luxuryCard">
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-champagne counter" data-target="100" data-suffix="%">0%</div>
+                <div class="text-[11px] uppercase tracking-wider text-neutral-300">Satisfaction</div>
+              </div>
+              <div class="w-px h-9 bg-champagne/25"></div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ivory counter" data-target="500" data-suffix="+">0+</div>
+                <div class="text-[11px] uppercase tracking-wider text-neutral-300">Properties</div>
+              </div>
+              <div class="w-px h-9 bg-champagne/25"></div>
+              <div>
+                <div class="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ivory counter" data-target="15" data-suffix="+">0+</div>
+                <div class="text-[11px] uppercase tracking-wider text-neutral-300">Years</div>
+              </div>
+            </div>
+
+            <a
+              href="#properties-section"
+              class="group inline-flex items-center gap-3.5 bg-ivory hover:bg-white text-obsidian pl-2.5 pr-5 py-2.5 rounded-full shadow-sm border border-champagne/40 transition"
+            >
+              <img
+                id="hero-pill-thumb"
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=240&q=80"
+                alt="Featured modern home thumbnail"
+                onerror="this.src='https://placehold.co/100x100/111211/e6d3ad?text=Home'"
+                class="w-10 h-10 rounded-full object-cover border border-champagne/40"
+              />
+              <div class="text-left leading-tight">
+                <div class="text-xs font-bold group-hover:text-emeraldLux transition">One Property</div>
+                <div class="text-[11px] text-neutral-500">at a Time.</div>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- EDITORIAL STATEMENT BAND -->
+        <section id="about-section" class="reveal px-5 sm:px-12 py-12 sm:py-16 border-t border-champagne/25">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-7">
+            <h2 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-normal tracking-[-0.025em] text-obsidian max-w-3xl leading-[0.98]">
+              Your Primary Home Might Begin to Feel Left Out.
+            </h2>
+            <p class="text-xs sm:text-sm text-neutral-600 max-w-xs leading-relaxed border-l-2 border-champagne pl-4">
+              Each listing offers unique features, exceptional quality, and prime locations, ensuring an exclusive living experience.
+            </p>
+          </div>
+        </section>
+
+        <!-- INTERACTIVE SEARCH & FILTER CONCIERGE -->
+        <section class="reveal px-4 sm:px-10 pb-12">
+          <div class="rounded-[28px] bg-ivory border border-champagne/35 p-6 sm:p-8 shadow-luxuryCard">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.26em] text-champagne font-semibold">Curated Search</span>
+                <h3 class="font-display text-2xl sm:text-4xl font-normal tracking-tight text-obsidian">Find the best place</h3>
+              </div>
+              <span id="results-count" class="text-xs font-semibold px-4 py-1.5 rounded-full bg-obsidian text-champagne border border-champagne/30">
+                Showing 6 Premier Properties
+              </span>
+            </div>
+
+            <form id="property-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              <div>
+                <label for="search-looking" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-600 mb-1.5">
+                  Looking for
+                </label>
+                <input
+                  id="search-looking"
+                  type="text"
+                  placeholder="Enter type (e.g. Villa)"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-black/15 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-champagne"
+                />
+              </div>
+
+              <div>
+                <label for="search-price" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-600 mb-1.5">
+                  Price
+                </label>
+                <select
+                  id="search-price"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-black/15 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-champagne"
+                >
+                  <option value="all">Any budget</option>
+                  <option value="400000">Up to $400,000</option>
+                  <option value="600000">Up to $600,000</option>
+                  <option value="1000000">$600,000+</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="search-location" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-600 mb-1.5">
+                  Locations
+                </label>
+                <input
+                  id="search-location"
+                  type="text"
+                  placeholder="City or district"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-black/15 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-champagne"
+                />
+              </div>
+
+              <div>
+                <label for="search-rooms" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-600 mb-1.5">
+                  Number
+                </label>
+                <select
+                  id="search-rooms"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-black/15 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-champagne"
+                >
+                  <option value="0">Any beds</option>
+                  <option value="2">2+ Beds</option>
+                  <option value="3">3+ Beds</option>
+                  <option value="4">4+ Beds</option>
+                </select>
+              </div>
+
+              <div class="flex items-end">
+                <button
+                  type="submit"
+                  class="w-full px-5 py-3 rounded-xl bg-obsidian hover:bg-emeraldLux text-champagne text-xs sm:text-sm font-semibold border border-champagne/35 transition shadow-md"
+                >
+                  Search Properties
+                </button>
+              </div>
+            </form>
+
+            <!-- Quick Category Chips -->
+            <div class="mt-5 pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-medium text-neutral-500 mr-1">Filter:</span>
+                <button type="button" data-category="All" class="cat-chip active-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian text-champagne border border-champagne/30 transition">All</button>
+                <button type="button" data-category="City" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/15 text-neutral-700 hover:border-champagne transition">City</button>
+                <button type="button" data-category="House" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/15 text-neutral-700 hover:border-champagne transition">House</button>
+                <button type="button" data-category="Households" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/15 text-neutral-700 hover:border-champagne transition">Households</button>
+                <button type="button" data-category="Apartments" class="cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/15 text-neutral-700 hover:border-champagne transition">Apartments</button>
+              </div>
+              <button type="button" id="reset-filters" class="text-xs font-semibold text-emeraldLux hover:underline">
+                Reset filters
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPLORE OUR PREMIER HOUSES -->
+        <section id="properties-section" class="reveal px-4 sm:px-10 pb-16">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.26em] text-champagne font-semibold">Signature Collection</span>
+              <h2 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-obsidian">
+                Explore our Premier Houses
+              </h2>
+              <p class="text-xs sm:text-sm text-neutral-600 mt-1.5 max-w-md">
+                Each listing offers unique features, exceptional quality, and prime locations, ensuring an exclusive living experience.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-neutral-600">
+              <span>Saved:</span>
+              <span id="saved-count" class="px-3 py-1 rounded-full bg-obsidian text-champagne font-semibold border border-champagne/30">
+                0
+              </span>
+            </div>
+          </div>
+
+          <div id="properties-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- METRICS & ANALYTICS SECTION -->
+        <section id="analytics-section" class="reveal px-4 sm:px-10 pb-16">
+          <div class="rounded-[28px] bg-obsidian text-ivory border border-champagne/30 p-6 sm:p-10 shadow-luxuryCard">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.26em] text-champagne font-semibold">Market Intelligence</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-normal tracking-tight text-ivory">
+                  See What we offer and how it work
+                </h2>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+                  Real-time portfolio performance across active listings and buyer inquiries.
+                </p>
+              </div>
+              <div class="inline-flex rounded-full bg-white/10 p-1 border border-champagne/25 text-xs font-medium">
+                <button type="button" data-timeframe="q" class="tf-btn px-4 py-1.5 rounded-full bg-champagne text-obsidian font-semibold transition">Quarterly</button>
+                <button type="button" data-timeframe="y" class="tf-btn px-4 py-1.5 rounded-full text-neutral-300 hover:text-white transition">Yearly</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="bg-white/5 rounded-2xl p-6 border border-champagne/20 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-neutral-400">Total sales</div>
+                  <div id="metric-sales" class="font-display text-4xl sm:text-5xl font-normal tracking-tight mt-1 text-champagne">19%</div>
+                </div>
+                <div id="chart-sales" class="mt-6 h-32 flex items-end gap-1.5" aria-label="Total sales bar chart"></div>
+              </div>
+
+              <div class="bg-white/5 rounded-2xl p-6 border border-champagne/20 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-neutral-400">Conversion rate</div>
+                  <div id="metric-conversion" class="font-display text-4xl sm:text-5xl font-normal tracking-tight mt-1 text-ivory">$820,000</div>
+                </div>
+                <div id="chart-conversion" class="mt-6 h-32 flex items-end gap-1.5" aria-label="Conversion rate bar chart"></div>
+              </div>
+
+              <div class="bg-white/5 rounded-2xl p-6 border border-champagne/20 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-neutral-400">Average CTR</div>
+                  <div id="metric-ctr" class="font-display text-4xl sm:text-5xl font-normal tracking-tight mt-1 text-champagne">14%</div>
+                </div>
+                <div id="chart-ctr" class="mt-6 h-32 flex items-end gap-1.5" aria-label="Average CTR bar chart"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPERT AGENT CAROUSEL -->
+        <section id="agents-section" class="reveal px-4 sm:px-10 pb-16">
+          <div class="rounded-[28px] bg-ivory border border-champagne/30 p-6 sm:p-10">
+            <div class="flex items-center justify-between gap-4 mb-8">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.26em] text-champagne font-semibold">Private Advisors</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-normal tracking-tight text-obsidian">Expert agent</h2>
+                <p class="text-xs sm:text-sm text-neutral-600 mt-0.5">Dedicated advisors guiding every transaction.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="agent-prev"
+                  aria-label="Previous expert agent"
+                  class="w-11 h-11 rounded-full bg-obsidian text-champagne hover:bg-emeraldLux border border-champagne/30 flex items-center justify-center transition shadow-sm"
+                >
+                  &#8592;
+                </button>
+                <button
+                  type="button"
+                  id="agent-next"
+                  aria-label="Next expert agent"
+                  class="w-11 h-11 rounded-full bg-obsidian text-champagne hover:bg-emeraldLux border border-champagne/30 flex items-center justify-center transition shadow-sm"
+                >
+                  &#8594;
+                </button>
+              </div>
+            </div>
+
+            <div id="agents-carousel" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center"></div>
+          </div>
+        </section>
+        <!-- FULL-BLEED LUXURY CTA BANNER (Clean Photo + Dedicated Copy Block Below) -->
+        <section class="reveal px-4 sm:px-10 pb-12">
+          <div class="rounded-[28px] overflow-hidden bg-obsidian text-ivory border border-champagne/35 shadow-luxuryCard">
+            <div class="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1900&q=88"
+                alt="Balcony overlooking modern villas and lush greenery"
+                onerror="this.src='https://placehold.co/1600x700/111211/e6d3ad?text=Dream+Property'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <div class="p-7 sm:p-12 text-center border-t border-champagne/25">
+              <span class="text-[11px] uppercase tracking-[0.28em] text-champagne font-semibold">Private Acquisitions</span>
+              <h2 class="font-display text-3xl sm:text-5xl font-normal leading-[1.02] mt-2 max-w-2xl mx-auto">
+                Ready to Make Your Dream Property a Reality?
+              </h2>
+              <p class="text-xs sm:text-sm text-ivory/80 mt-4 max-w-md mx-auto">
+                Explore a curated selection of residences that align with your vision and goals.
+              </p>
+              <button
+                type="button"
+                data-auth="signup"
+                class="auth-trigger mt-7 px-8 py-3.5 rounded-full bg-champagne hover:bg-champagneLight text-obsidian text-xs sm:text-sm font-bold transition shadow-xl"
+              >
+                Get Started
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER + OVERSIZED WATERMARK -->
+        <footer id="contact-footer" class="px-5 sm:px-12 pt-10 pb-7 border-t border-champagne/25 bg-ivory">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 text-xs sm:text-sm">
+            <div>
+              <h3 class="font-bold text-obsidian mb-3 uppercase tracking-wider text-xs">Quick Links</h3>
+              <ul class="space-y-2 text-neutral-600">
+                <li><a href="#hero-section" class="hover:text-obsidian transition">Home</a></li>
+                <li><a href="#about-section" class="hover:text-obsidian transition">About Us</a></li>
+                <li><a href="#properties-section" class="hover:text-obsidian transition">Properties</a></li>
+                <li><a href="#analytics-section" class="hover:text-obsidian transition">Analytics</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-obsidian mb-3 uppercase tracking-wider text-xs">Company</h3>
+              <ul class="space-y-2 text-neutral-600">
+                <li><a href="#agents-section" class="hover:text-obsidian transition">Our Agents</a></li>
+                <li><a href="#properties-section" class="hover:text-obsidian transition">Careers</a></li>
+                <li><a href="#contact-footer" class="hover:text-obsidian transition">Terms &amp; Conditions</a></li>
+                <li><a href="#contact-footer" class="hover:text-obsidian transition">Privacy Policy</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-obsidian mb-3 uppercase tracking-wider text-xs">Support</h3>
+              <ul class="space-y-2 text-neutral-600">
+                <li><a href="#contact-footer" class="hover:text-obsidian transition">FAQ</a></li>
+                <li><a href="#contact-footer" class="hover:text-obsidian transition">Support Center</a></li>
+                <li><button type="button" id="open-callback-footer" class="hover:text-obsidian transition">Contact Us</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-obsidian mb-3 uppercase tracking-wider text-xs">Newsletter</h3>
+              <p class="text-xs text-neutral-500 mb-3">Receive off-market listings and architectural reports.</p>
+              <form id="newsletter-form" class="flex items-center gap-2">
+                <input
+                  type="email"
+                  required
+                  placeholder="Enter email"
+                  class="w-full px-4 py-2.5 rounded-full bg-white border border-black/15 text-xs focus:outline-none focus:ring-2 focus:ring-champagne"
+                />
+                <button
+                  type="submit"
+                  class="px-5 py-2.5 rounded-full bg-obsidian text-champagne text-xs font-semibold hover:bg-emeraldLux transition shrink-0"
+                >
+                  Join
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="overflow-hidden border-t border-champagne/25 pt-5">
+            <div class="watermark-text font-display font-medium text-center text-[clamp(2.5rem,11vw,8rem)] leading-none text-obsidian/10 uppercase">
+              LUXESTATE
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Bottom Showcase Caption -->
+    <footer class="max-w-6xl w-full mx-auto mt-7 px-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-600">
+      <p>&copy; 2026 UX Asad. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3">
+        <p class="font-medium text-neutral-700">@dxasad_graphicdesigner</p>
+        <span class="text-champagne" aria-hidden="true">&middot;</span>
+        <p class="font-medium text-obsidian">developed by :-Tanmay Dheple</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PROPERTY DETAIL & VIEWING MODAL -->
+  <div
+    id="property-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-prop-title"
+  >
+    <div class="bg-[#fbfaf7] text-obsidian rounded-[28px] max-w-2xl w-full overflow-hidden shadow-2xl border border-champagne/35">
+      <div class="relative h-64 sm:h-72 bg-obsidian">
+        <img id="modal-prop-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span id="modal-prop-badge" class="px-3.5 py-1 rounded-full bg-obsidian text-champagne text-xs font-semibold border border-champagne/35">
+              City
+            </span>
+            <span id="modal-prop-location" class="text-xs sm:text-sm text-neutral-500"></span>
+          </div>
+          <button
+            type="button"
+            id="close-property-modal"
+            aria-label="Close property modal"
+            class="w-9 h-9 rounded-full bg-ivory hover:bg-neutral-200 border border-black/15 flex items-center justify-center text-xs font-bold"
+          >
+            &#10005;
+          </button>
+        </div>
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h3 id="modal-prop-title" class="font-display text-3xl font-normal tracking-tight"></h3>
+          </div>
+          <div id="modal-prop-price" class="font-display text-3xl font-semibold text-emeraldLux"></div>
+        </div>
+        <p id="modal-prop-desc" class="text-sm text-neutral-600 mt-4 leading-relaxed"></p>
+        <div id="modal-prop-specs" class="grid grid-cols-3 gap-3 mt-5 text-center"></div>
+        <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+          <button type="button" id="modal-book-tour" class="px-6 py-3 rounded-full bg-obsidian text-champagne text-xs sm:text-sm font-semibold hover:bg-emeraldLux border border-champagne/30 transition">
+            Book Private Tour
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH / CALLBACK MODAL -->
+  <div
+    id="action-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-[#fbfaf7] text-obsidian rounded-[26px] max-w-md w-full p-7 shadow-2xl border border-champagne/35 relative">
+      <button
+        type="button"
+        id="close-action-modal"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-ivory hover:bg-neutral-200 flex items-center justify-center text-xs font-bold"
+      >
+        &#10005;
+      </button>
+      <h3 id="action-modal-title" class="font-display text-2xl font-normal tracking-tight">Welcome to LUXESTATE</h3>
+      <p id="action-modal-sub" class="text-xs text-neutral-500 mt-1">Access exclusive listings and schedule private viewings.</p>
+      <form id="action-modal-form" class="mt-5 space-y-3.5">
+        <input type="text" required placeholder="Full name" class="w-full px-4 py-3 rounded-xl bg-white border border-black/15 text-sm focus:outline-none focus:ring-2 focus:ring-champagne" />
+        <input type="email" required placeholder="Email or phone number" class="w-full px-4 py-3 rounded-xl bg-white border border-black/15 text-sm focus:outline-none focus:ring-2 focus:ring-champagne" />
+        <button type="submit" id="action-modal-submit" class="w-full py-3 rounded-xl bg-obsidian text-champagne text-sm font-semibold hover:bg-emeraldLux border border-champagne/30 transition">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const properties = [
+        {
+          id: 1,
+          title: 'Serenity Tower',
+          subtitle: 'Luxury Modern Living',
+          category: 'City',
+          location: 'Downtown Skyline, NY',
+          price: 345000,
+          beds: 2,
+          baths: 2,
+          sqft: '1,420 sq ft',
+          rating: '4.9',
+          image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',
+          desc: 'Floor-to-ceiling glass residence overlooking the skyline with private terrace access and concierge lobby.',
+        },
+        {
+          id: 2,
+          title: 'Serenity Tower',
+          subtitle: 'Luxury Modern Living',
+          category: 'House',
+          location: 'Oakridge Hills, CA',
+          price: 540000,
+          beds: 4,
+          baths: 3,
+          sqft: '2,890 sq ft',
+          rating: '5.0',
+          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+          desc: 'Architectural timber and limestone home framed by mature oaks, indoor-outdoor kitchen, and heated pool.',
+        },
+        {
+          id: 3,
+          title: 'Serenity Tower',
+          subtitle: 'Luxury Modern Living',
+          category: 'Households',
+          location: 'Meadowbrook, Austin',
+          price: 345000,
+          beds: 3,
+          baths: 2,
+          sqft: '2,050 sq ft',
+          rating: '4.8',
+          image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80',
+          desc: 'Warm modern family residence designed for natural daylight, quiet courtyard living, and smart energy systems.',
+        },
+        {
+          id: 4,
+          title: 'Veridian Villa',
+          subtitle: 'Luxury Modern Living',
+          category: 'House',
+          location: 'Emerald Bay, Miami',
+          price: 890000,
+          beds: 5,
+          baths: 4,
+          sqft: '3,940 sq ft',
+          rating: '4.9',
+          image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80',
+          desc: 'Cantilevered coastal villa featuring travertine decks, infinity lap pool, and private guest suite.',
+        },
+        {
+          id: 5,
+          title: 'Atelier Loft',
+          subtitle: 'Luxury Modern Living',
+          category: 'Apartments',
+          location: 'SoHo District, NY',
+          price: 475000,
+          beds: 2,
+          baths: 2,
+          sqft: '1,680 sq ft',
+          rating: '4.7',
+          image: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80',
+          desc: 'Gallery-inspired apartment with double-height ceilings, custom millwork, and acoustic glazing.',
+        },
+        {
+          id: 6,
+          title: 'Cedar Sanctuary',
+          subtitle: 'Luxury Modern Living',
+          category: 'Households',
+          location: 'Bellevue Ridge, WA',
+          price: 620000,
+          beds: 4,
+          baths: 3,
+          sqft: '2,610 sq ft',
+          rating: '5.0',
+          image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80',
+          desc: 'Serene hillside retreat surrounded by evergreen canopy, cedar sauna, and panoramic valley views.',
+        },
+      ];
+
+      const agents = [
+        {
+          name: 'James Mitchell',
+          role: 'Real estate agent',
+          reviews: '14.2K reviews',
+          rating: 5,
+          image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          name: 'Olivia Barnes',
+          role: 'Real estate agent',
+          reviews: '18.9K reviews',
+          rating: 5,
+          image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80',
+        },
+        {
+          name: 'Daniel Carter',
+          role: 'Real estate agent',
+          reviews: '12.6K reviews',
+          rating: 4,
+          image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=80',
+        },
+      ];
+
+      const analyticsData = {
+        q: {
+          sales: '19%',
+          conversion: '$820,000',
+          ctr: '14%',
+          barsSales: [34, 48, 42, 61, 55, 72, 64, 78, 69, 86, 80, 92],
+          barsConv: [40, 52, 66, 58, 74, 82, 76, 90, 84, 96, 88, 100],
+          barsCtr: [28, 36, 44, 38, 52, 48, 60, 56, 65, 62, 70, 74],
+        },
+        y: {
+          sales: '31%',
+          conversion: '$1,480,000',
+          ctr: '22%',
+          barsSales: [50, 58, 62, 70, 68, 80, 79, 88, 85, 94, 92, 100],
+          barsConv: [60, 68, 72, 78, 85, 82, 91, 89, 95, 93, 98, 100],
+          barsCtr: [42, 50, 55, 61, 59, 68, 72, 70, 79, 84, 88, 95],
+        },
+      };
+
+      const savedIds = new Set();
+      let activeCategory = 'All';
+      let activeAgentIndex = 1;
+
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-4');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-4');
+        }, 2600);
+      }
+
+      function renderProperties() {
+        const queryType = document.getElementById('search-looking').value.trim().toLowerCase();
+        const maxPrice = Number(document.getElementById('search-price').value);
+        const queryLoc = document.getElementById('search-location').value.trim().toLowerCase();
+        const minBeds = Number(document.getElementById('search-rooms').value);
+
+        const filtered = properties.filter((p) => {
+          const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+          const matchesType =
+            !queryType ||
+            p.title.toLowerCase().includes(queryType) ||
+            p.category.toLowerCase().includes(queryType) ||
+            p.subtitle.toLowerCase().includes(queryType);
+          const matchesPrice = maxPrice === 0 || p.price <= maxPrice;
+          const matchesLoc = !queryLoc || p.location.toLowerCase().includes(queryLoc);
+          const matchesBeds = p.beds >= minBeds;
+          return matchesCat && matchesType && matchesPrice && matchesLoc && matchesBeds;
+        });
+
+        const grid = document.getElementById('properties-grid');
+        const countBadge = document.getElementById('results-count');
+        countBadge.textContent = `Showing ${filtered.length} Premier ${filtered.length === 1 ? 'Property' : 'Properties'}`;
+
+        if (!filtered.length) {
+          grid.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-dashed border-champagne/50 p-10 text-center bg-ivory">
+              <p class="font-semibold text-neutral-800">No properties match your current filter.</p>
+              <button type="button" id="empty-reset" class="mt-3 px-5 py-2 rounded-full bg-obsidian text-champagne text-xs font-semibold">
+                Reset Search
+              </button>
+            </div>
+          `;
+          const emptyReset = document.getElementById('empty-reset');
+          if (emptyReset) emptyReset.addEventListener('click', resetFilters);
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((p) => {
+            const isSaved = savedIds.has(p.id);
+            return `
+              <article
+                data-id="${p.id}"
+                class="prop-card group rounded-3xl bg-white border border-champagne/30 overflow-hidden shadow-sm hover:shadow-luxuryCard transition-all duration-300 cursor-pointer flex flex-col"
+              >
+                <div class="relative h-52 overflow-hidden bg-neutral-100">
+                  <img
+                    src="${p.image}"
+                    alt="${p.title} in ${p.location}"
+                    onerror="this.src='https://placehold.co/600x400/111211/e6d3ad?text=LUXESTATE'"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="px-3 py-1 rounded-full bg-ivory text-[11px] font-semibold text-obsidian border border-champagne/35">
+                        ${p.category}
+                      </span>
+                      <button
+                        type="button"
+                        data-save="${p.id}"
+                        aria-label="Save ${p.title}"
+                        class="save-btn w-8 h-8 rounded-full ${isSaved ? 'bg-obsidian text-champagne' : 'bg-ivory text-obsidian border border-black/10'} flex items-center justify-center transition"
+                      >
+                        ${isSaved ? '&#9829;' : '&#9825;'}
+                      </button>
+                    </div>
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h3 class="font-display text-xl font-normal text-obsidian group-hover:text-emeraldLux transition">${p.title}</h3>
+                        <p class="text-xs text-neutral-500">${p.subtitle}</p>
+                      </div>
+                      <span class="text-xs font-semibold text-champagne">&#9733; ${p.rating}</span>
+                    </div>
+                  </div>
+                  <div class="mt-4 pt-3.5 border-t border-black/10 flex items-center justify-between">
+                    <span class="font-display text-xl font-semibold text-obsidian">$${p.price.toLocaleString()}</span>
+                    <span class="text-[11px] text-neutral-500">${p.beds} bd &middot; ${p.baths} ba &middot; ${p.sqft}</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        grid.querySelectorAll('.save-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = Number(btn.dataset.save);
+            if (savedIds.has(id)) {
+              savedIds.delete(id);
+              showToast('Removed from saved properties');
+            } else {
+              savedIds.add(id);
+              showToast('Saved to your shortlist');
+            }
+            document.getElementById('saved-count').textContent = String(savedIds.size);
+            renderProperties();
+          });
+        });
+
+        grid.querySelectorAll('.prop-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const prop = properties.find((item) => item.id === Number(card.dataset.id));
+            if (prop) openPropertyModal(prop);
+          });
+        });
+      }
+
+      const propModal = document.getElementById('property-modal');
+      let currentModalProp = null;
+
+      function openPropertyModal(prop) {
+        currentModalProp = prop;
+        document.getElementById('modal-prop-img').src = prop.image;
+        document.getElementById('modal-prop-img').alt = prop.title;
+        document.getElementById('modal-prop-badge').textContent = prop.category;
+        document.getElementById('modal-prop-title').textContent = prop.title;
+        document.getElementById('modal-prop-location').textContent = `${prop.location} · ★ ${prop.rating}`;
+        document.getElementById('modal-prop-price').textContent = `$${prop.price.toLocaleString()}`;
+        document.getElementById('modal-prop-desc').textContent = prop.desc;
+        document.getElementById('modal-prop-specs').innerHTML = `
+          <div class="rounded-xl bg-ivory border border-champagne/25 p-3"><div class="font-bold text-sm">${prop.beds}</div><div class="text-[11px] text-neutral-500">Bedrooms</div></div>
+          <div class="rounded-xl bg-ivory border border-champagne/25 p-3"><div class="font-bold text-sm">${prop.baths}</div><div class="text-[11px] text-neutral-500">Bathrooms</div></div>
+          <div class="rounded-xl bg-ivory border border-champagne/25 p-3"><div class="font-bold text-sm">${prop.sqft}</div><div class="text-[11px] text-neutral-500">Area</div></div>
+        `;
+        propModal.classList.remove('hidden');
+        propModal.classList.add('flex');
+      }
+
+      document.getElementById('close-property-modal').addEventListener('click', () => {
+        propModal.classList.add('hidden');
+        propModal.classList.remove('flex');
+      });
+      propModal.addEventListener('click', (e) => {
+        if (e.target === propModal) {
+          propModal.classList.add('hidden');
+          propModal.classList.remove('flex');
+        }
+      });
+      document.getElementById('modal-book-tour').addEventListener('click', () => {
+        const title = currentModalProp ? currentModalProp.title : 'property';
+        propModal.classList.add('hidden');
+        propModal.classList.remove('flex');
+        openActionModal(`Book Tour — ${title}`, 'An advisor will confirm your private viewing slot shortly.', 'Request Tour');
+      });
+
+      const actionModal = document.getElementById('action-modal');
+      function openActionModal(title, sub, submitLabel) {
+        document.getElementById('action-modal-title').textContent = title;
+        document.getElementById('action-modal-sub').textContent = sub;
+        document.getElementById('action-modal-submit').textContent = submitLabel;
+        actionModal.classList.remove('hidden');
+        actionModal.classList.add('flex');
+      }
+
+      document.querySelectorAll('.auth-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.auth === 'login' ? 'Log In' : 'Create Account';
+          openActionModal(
+            mode === 'Log In' ? 'Welcome Back' : 'Join LUXESTATE',
+            'Sign in to save listings, compare floorplans, and message agents.',
+            mode
+          );
+        });
+      });
+
+      document.getElementById('close-action-modal').addEventListener('click', () => {
+        actionModal.classList.add('hidden');
+        actionModal.classList.remove('flex');
+      });
+      document.getElementById('open-callback-footer').addEventListener('click', () => {
+        openActionModal('Request a Callback', 'Speak directly with our senior real estate desk.', 'Call Me');
+      });
+      document.getElementById('action-modal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        actionModal.classList.add('hidden');
+        actionModal.classList.remove('flex');
+        e.target.reset();
+        showToast('Request received! Our concierge team will reach out.');
+      });
+
+      document.getElementById('property-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderProperties();
+        showToast('Properties updated');
+      });
+
+      document.querySelectorAll('.cat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.dataset.category;
+          document.querySelectorAll('.cat-chip').forEach((c) => {
+            c.className = 'cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/15 text-neutral-700 hover:border-champagne transition';
+          });
+          chip.className = 'cat-chip active-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian text-champagne border border-champagne/30 transition';
+          renderProperties();
+        });
+      });
+
+      function resetFilters() {
+        activeCategory = 'All';
+        document.getElementById('search-looking').value = '';
+        document.getElementById('search-price').value = 'all';
+        document.getElementById('search-location').value = '';
+        document.getElementById('search-rooms').value = '0';
+        document.querySelectorAll('.cat-chip').forEach((c, idx) => {
+          c.className =
+            idx === 0
+              ? 'cat-chip active-chip px-3.5 py-1.5 rounded-full text-xs font-semibold bg-obsidian text-champagne border border-champagne/30 transition'
+              : 'cat-chip px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-black/15 text-neutral-700 hover:border-champagne transition';
+        });
+        renderProperties();
+        showToast('Filters reset');
+      }
+      document.getElementById('reset-filters').addEventListener('click', resetFilters);
+
+      function renderAnalytics(timeframe) {
+        const d = analyticsData[timeframe] || analyticsData.q;
+        document.getElementById('metric-sales').textContent = d.sales;
+        document.getElementById('metric-conversion').textContent = d.conversion;
+        document.getElementById('metric-ctr').textContent = d.ctr;
+
+        const drawBars = (containerId, values, accent) => {
+          const el = document.getElementById(containerId);
+          el.innerHTML = values
+            .map(
+              (v, i) => `
+              <div
+                title="Period ${i + 1}: ${v}%"
+                class="chart-bar flex-1 rounded-t-md ${accent ? 'bg-champagne hover:bg-champagneLight' : 'bg-white/25 hover:bg-champagne'}"
+                style="height: ${v}%;"
+              ></div>
+            `
+            )
+            .join('');
+        };
+
+        drawBars('chart-sales', d.barsSales, false);
+        drawBars('chart-conversion', d.barsConv, true);
+        drawBars('chart-ctr', d.barsCtr, false);
+      }
+
+      document.querySelectorAll('.tf-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tf-btn').forEach((b) => {
+            b.className = 'tf-btn px-4 py-1.5 rounded-full text-neutral-300 hover:text-white transition';
+          });
+          btn.className = 'tf-btn px-4 py-1.5 rounded-full bg-champagne text-obsidian font-semibold transition';
+          renderAnalytics(btn.dataset.timeframe);
+        });
+      });
+
+      function renderAgents() {
+        const container = document.getElementById('agents-carousel');
+        const ordered = [
+          agents[(activeAgentIndex + 2) % agents.length],
+          agents[activeAgentIndex % agents.length],
+          agents[(activeAgentIndex + 1) % agents.length],
+        ];
+
+        container.innerHTML = ordered
+          .map((agent, idx) => {
+            const isCenter = idx === 1;
+            const stars = '★'.repeat(agent.rating) + '☆'.repeat(5 - agent.rating);
+            return `
+              <div class="rounded-3xl bg-white border ${isCenter ? 'border-champagne shadow-goldGlow md:scale-[1.03] p-6' : 'border-champagne/25 p-5 opacity-90'} transition-all duration-300 flex flex-col items-center text-center">
+                <img
+                  src="${agent.image}"
+                  alt="${agent.name}"
+                  onerror="this.src='https://placehold.co/400x400/111211/e6d3ad?text=Agent'"
+                  class="${isCenter ? 'w-28 h-28' : 'w-20 h-20'} rounded-2xl object-cover object-top mb-3.5 border border-champagne/35 shadow-sm"
+                />
+                <h3 class="font-display ${isCenter ? 'text-2xl' : 'text-lg'} font-normal text-obsidian">${agent.name}</h3>
+                <p class="text-xs text-neutral-500">${agent.role}</p>
+                <div class="text-xs text-champagne mt-1.5">${stars} <span class="text-neutral-400 ml-1">${agent.reviews}</span></div>
+                <button
+                  type="button"
+                  data-agent="${agent.name}"
+                  class="call-agent-btn mt-4 px-5 py-2 rounded-full bg-obsidian hover:bg-emeraldLux text-champagne text-xs font-semibold border border-champagne/30 transition"
+                >
+                  Call now
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+
+        container.querySelectorAll('.call-agent-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openActionModal(
+              `Call ${btn.dataset.agent}`,
+              'Enter your number for an instant connection with your advisor.',
+              'Start Call'
+            );
+          });
+        });
+      }
+
+      document.getElementById('agent-prev').addEventListener('click', () => {
+        activeAgentIndex = (activeAgentIndex - 1 + agents.length) % agents.length;
+        renderAgents();
+      });
+      document.getElementById('agent-next').addEventListener('click', () => {
+        activeAgentIndex = (activeAgentIndex + 1) % agents.length;
+        renderAgents();
+      });
+
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('Subscribed to LUXESTATE updates');
+      });
+
+      const counters = document.querySelectorAll('.counter');
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = Number(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 32));
+            const timer = setInterval(() => {
+              current = Math.min(target, current + step);
+              el.textContent = `${current}${suffix}`;
+              if (current >= target) clearInterval(timer);
+            }, 24);
+            counterObserver.unobserve(el);
+          });
+        },
+        { threshold: 0.3 }
+      );
+      counters.forEach((c) => counterObserver.observe(c));
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      renderProperties();
+      renderAnalytics('q');
+      renderAgents();
+
+      // Hero 4-Slide Instant Swipe Carousel
+      const heroCarousel = document.getElementById('hero-carousel');
+      const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+      const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+      const heroPillThumb = document.getElementById('hero-pill-thumb');
+      const heroThumbUrls = [
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=240&q=80',
+        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=240&q=80',
+        'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=240&q=80',
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=240&q=80',
+      ];
+      let heroIndex = 0;
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let isSwiping = false;
+
+      function setHeroSlide(nextIndex) {
+        heroIndex = (nextIndex + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach((slide, i) => {
+          const active = i === heroIndex;
+          slide.classList.toggle('opacity-100', active);
+          slide.classList.toggle('opacity-0', !active);
+          slide.classList.toggle('pointer-events-none', !active);
+        });
+        heroDots.forEach((dot, i) => {
+          const active = i === heroIndex;
+          dot.classList.toggle('w-6', active);
+          dot.classList.toggle('bg-obsidian', active);
+          dot.classList.toggle('w-2', !active);
+          dot.classList.toggle('bg-obsidian/25', !active);
+        });
+        if (heroPillThumb && heroThumbUrls[heroIndex]) {
+          heroPillThumb.src = heroThumbUrls[heroIndex];
+        }
+      }
+
+      document.getElementById('hero-prev').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setHeroSlide(heroIndex - 1);
+      });
+      document.getElementById('hero-next').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setHeroSlide(heroIndex + 1);
+      });
+      heroDots.forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setHeroSlide(Number(dot.dataset.heroDot));
+        });
+      });
+
+      function onSwipeStart(clientX, clientY) {
+        swipeStartX = clientX;
+        swipeStartY = clientY;
+        isSwiping = true;
+      }
+
+      function onSwipeMove(clientX, clientY) {
+        if (!isSwiping) return;
+        const dx = clientX - swipeStartX;
+        const dy = clientY - swipeStartY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+          isSwiping = false;
+          setHeroSlide(dx < 0 ? heroIndex + 1 : heroIndex - 1);
+        }
+      }
+
+      heroCarousel.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          onSwipeStart(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      heroCarousel.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) {
+          onSwipeMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      heroCarousel.addEventListener('touchend', () => {
+        isSwiping = false;
+      });
+
+      heroCarousel.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button === 0 && !e.target.closest('button, a')) {
+          onSwipeStart(e.clientX, e.clientY);
+        }
+      });
+
+      heroCarousel.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse' && isSwiping) {
+          onSwipeMove(e.clientX, e.clientY);
+        }
+      });
+
+      heroCarousel.addEventListener('pointerup', () => {
+        isSwiping = false;
+      });
+    })();
+  </script>
+</body>
+</html>
